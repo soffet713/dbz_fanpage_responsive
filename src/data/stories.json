@@ -1,0 +1,11 @@
+{
+    "stories": [
+        {
+            "id": "main-story",
+            "title": "Dragon Ball Z - Main Story",
+            "image": "dbzstorysmall.jpg",
+            "content": "Dragon Ball Z (ドラゴンボールＺゼット Doragon Bōru Zetto, commonly abbreviated as DBZ) is the long-running sequel to the anime Dragon Ball. The series is a close adaptation of the second (and far longer) portion of the Dragon Ball manga written and drawn by Akira Toriyama. In the United States, the manga's second portion is also titled Dragon Ball Z to prevent confusion for younger readers.<br /><br />Dragon Ball Z follows the adventures of the adult Goku who, along with his companions, defends the earth against an assortment of villains ranging from intergalactic space fighters and conquerors, unnaturally powerful androids and near indestructible magical creatures. While the original Dragon Ball anime followed Goku through childhood into adulthood, Dragon Ball Z is a continuation of his adult life, but at the same time parallels the maturation of his son, Gohan. Also spanning the series is the development of the rivalry between Goku and Vegeta, from deadly enemies to reluctant allies. The separation between Dragon Ball and Dragon Ball Z is also significant as the latter series takes on a more dramatic and serious tone. The anime also features characters, situations and back-stories not present in the original manga.",
+            "source_link": "https://dragonball.fandom.com/wiki/Dragon_Ball_Z"
+        }
+    ]
+}

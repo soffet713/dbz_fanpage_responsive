@@ -1,0 +1,29 @@
+@import './base.css';
+
+#app {
+  max-width: none;
+  margin: 0 auto;
+  font-weight: normal;
+  min-height: 100vh;
+  position: relative;
+}
+
+a,
+.green {
+  text-decoration: none;
+  color: #ffcc00;
+  transition: 0.4s;
+}
+
+@media (min-width: 1024px) {
+  body {
+    display: flex;
+    place-items: center;
+  }
+
+  #app {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    padding: 0 1rem;
+  }
+}

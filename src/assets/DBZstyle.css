@@ -1,0 +1,322 @@
+/* Global Styles */
+body {
+  margin: 0;
+  padding: 0;
+  /* Use the @/ path if your CSS is imported in main.js */
+  background-image: url('@/assets/images/DBZPageBackground4.jpg');
+  background-size: 100% 100%;
+  background-position: center;
+  background-attachment: fixed;
+  background-repeat: no-repeat;
+  font-family: 'Helvetica', sans-serif;
+  color: white;
+  min-height: 100vh;
+  overflow:scroll;
+}
+
+#app {
+  display: block;
+  max-width: none !important;
+  min-height: 100vh;
+  position: relative;
+}
+
+/* Logo Styling - Fixed like your old site */
+.logo-header img {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 250px; /* Adjust size as needed */
+  z-index: 1000;
+}
+
+/* Sidebar Navigation */
+.main-nav {
+  position: fixed;
+  top: 19vh; /* Space for the logo */
+  left: 1vw;
+  width: 7vw; /* Define a set width for the nav area */
+  z-index: 9999;
+}
+
+.main-nav ul {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  background: #000;
+  border: 1px solid #555;
+  border-radius: 5px;
+}
+
+.main-nav li {
+  position: relative; /* This is key for the right-side flyout */
+  width: 7vw;
+  border-bottom: 1px solid #333;
+}
+
+.main-nav li a, .main-nav li span {
+  display: block;
+  padding: 10px;
+  color: #ffcc00;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.main-nav li:hover {
+  background-color: #222;
+}
+
+.main-nav .main-menu-trigger .submenu {
+  display: none; /* Keep hidden by default */
+}
+
+.main-nav .is-active + .submenu, 
+.main-nav:has(.is-active) > ul > li > .submenu {
+  display: block !important;
+}
+
+/* Hide Sub-menus by default */
+.submenu {
+  display: none;
+  position: absolute;
+  top: 0;
+  left: 100%; /* This pushes it to the RIGHT of the parent */
+  background: #000;
+  border: 1px solid #555;
+  border-radius: 0 5px 5px 0;
+}
+
+.submenu li span, 
+.submenu li a {
+  display: flex !important;    /* Use flexbox for alignment */
+  align-items: center;        /* Vertically centers icon and text */
+  white-space: nowrap;        /* Prevents text from jumping to a second line */
+  gap: 10px;                  /* Adds a nice 10px gap between icon and text */
+  width: auto;                /* Allows content to dictate width if needed */
+}
+
+/* Show Sub-menu on Hover */
+.has-submenu:hover > .submenu {
+  display: block;
+}
+
+.menu-icon {
+  width: 20px; 
+  text-align: center;
+  flex-shrink: 0;             /* Prevents the icon from being squished */
+}
+
+.menu-label {
+  display: block;
+  padding: 10px;
+  font-weight: bold;
+  color: #ffcc00; /* Super Saiyan Yellow */
+  text-transform: uppercase;
+  border-bottom: 1px solid #555;
+}
+
+/* Responsive Container */
+.content-area {
+  /* This ensures the box starts after the logo but uses the rest of the screen */
+  margin-left: 25%; 
+  margin-top: 25px;
+  margin-bottom: 10px;
+  padding: 15px;
+  background-color: rgba(0, 0, 0, 0.9);
+  border: 3px ridge #505050;
+  border-radius: 5px;
+
+  max-height: 95vh;
+  width: 60vw;
+  display: flex;           /* Becomes a flexbox container */
+  flex-direction: column;
+  
+  box-sizing: border-box;
+  overflow: hidden; /* Helps it sit correctly next to the absolute/fixed nav */
+}
+
+/* Character Grid (The Saiyans Page), Sagas Grid (The Saiyan Saga) */
+.character-grid, .saga-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr); /* Forces exactly 4 columns */
+  gap: 15px;
+}
+
+.character-grid a, .saga-grid a {
+  width: 100%;
+  display: flex;
+  justify-content: center;
+}
+
+.character-grid img, .saga-grid img {
+  width: 100%;
+  height: auto;
+  transition: transform 0.3s ease;
+}
+
+.character-grid img:hover, .saga-grid img:hover {
+  transform: scale(1.1);
+}
+
+/* Audio Player - Keep it at the bottom but responsive */
+.audio-player {
+  position: fixed;
+  bottom: 10px;
+  left: 10px;
+  max-width: 400px; /* Smaller on mobile */
+}
+
+/* Responsive Image Styling */
+.main-char-img {
+  display: block;
+  margin: 0 auto;
+  margin-bottom: 20px;
+  max-width: 100%; /* Image will never be wider than its container */
+  height: auto;    /* Keeps proportions correct */
+  border: 3px ridge #505050;
+  border-radius: 8px;
+}
+
+/* For the icons in the Saiyans gallery */
+.icon-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+  gap: 15px;
+}
+
+/* CSS for Character Species file */
+.species-title {
+    color: white;
+    font-size: 2rem;
+    text-transform: capitalize;
+    margin-bottom: 10px;
+}
+
+/* Ensure icons don't get too massive on large screens */
+.character-icon, .saga-icon {
+  width: 100%;
+  max-width: 220px; /* Slightly smaller to ensure 4 fit in a 1000px row */
+  height: auto;
+  border: 2px solid transparent;
+  transition: transform 0.3s ease;
+}
+
+.character-icon:hover, .saga-icon:hover {
+  transform: scale(1.1);
+  border: 2px ridge #505050; /* Optional: adds a little pop like the old site */
+}
+
+hr {
+  border: 0;
+  border-top: 1px solid #505050;
+  margin-bottom: 20px;
+}
+
+.bio-scroll-container {
+  flex-grow: 1;
+  overflow-y: auto;
+  padding: 2rem;
+  background-color: rgba(255, 255, 255, 0.05);
+  border: 1px solid #444;
+}
+
+/* Optional: Styling the scrollbar for a cleaner look */
+.bio-scroll-container::-webkit-scrollbar {
+    width: 8px;
+}
+.bio-scroll-container::-webkit-scrollbar-thumb {
+    background: #888;
+    border-radius: 4px;
+}
+
+.story-content {
+  color: white;
+  line-height: 1.6;
+  font-size: 1.1rem;
+  text-align: left;
+}
+
+.source-section a {
+  color: #ffcc00; /* Classic DBZ yellow for links */
+  text-decoration: underline;
+}
+
+/* Style the Font Awesome icon */
+.menu-label i {
+  color: #ffcc00;      /* Super Saiyan Gold */
+  margin-right: 10px;
+  font-size: 1.2rem;   /* Makes the icon a nice size */
+  vertical-align: middle;
+  transition: transform 0.3s ease;
+}
+
+/* Optional: Add a little glow when the menu is active */
+.mobile-open .menu-label i {
+  color: #fff;
+  text-shadow: 0 0 8px #ffcc00;
+}
+
+/* --- Desktop Logic (Keep your existing hover) --- */
+@media (min-width: 1025px) {
+  .submenu li.has-submenu:hover > .submenu {
+    display: block;
+  }
+}
+
+/* --- Mobile Logic (Screens 1024px and below) --- */
+@media (max-width: 1024px) {
+  .main-nav {
+    position: fixed;
+    top: 10px; /* Moves it up near the logo on mobile */
+    left: 10px;
+    width: auto;
+    z-index: 10001;
+  }
+
+  /* Force the VERY FIRST submenu to show when mobile-open is active */
+  .main-nav.mobile-open > ul > li > .submenu {
+    display: block !important;
+  }
+
+  /* Hide the actual menu items unless 'showMenu' is toggled */
+  .main-nav .submenu {
+    display: none;
+    position: absolute;
+    top: 100%;
+    left: 0;
+    width: 250px; /* Fixed width as requested */
+    max-height: 80vh;
+    overflow-y: auto;
+    background: #000;
+    border: 1px solid #ffcc00;
+  }
+
+  /* Show the menu when the .mobile-open class is present */
+  .main-nav.mobile-open .submenu {
+    display: block;
+  }
+
+  /* Make nested submenus expand downwards instead of flying to the right */
+  .submenu .submenu {
+    position: relative;
+    left: 0;
+    width: 100%;
+    border: none;
+    background: #111;
+  }
+
+  /* Ensure nested submenus (Characters > Saiyans) also display properly when clicked/hovered */
+  .main-nav .submenu li.has-submenu:hover > .submenu {
+    display: block;
+    position: relative; /* Stack them vertically on mobile */
+    left: 0;
+    width: 100%;
+  }
+  
+  /* Adjust Content Area for Mobile */
+  .content-area {
+    margin: 120px auto 10px auto; /* Add top margin so logo/menu don't overlap */
+    width: 95vw;
+    margin-left: 2.5vw;
+  }
+}
